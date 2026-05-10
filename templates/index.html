@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digi700 Weight Monitor</title>
+    <script>
+        async function fetchWeight() {
+            const response = await fetch('/get_weight');
+            const data = await response.json();
+            document.getElementById('weight-display').innerText = `${data.weight} ${data.unit}`;
+        }
+
+        // Fetch weight every 2 seconds
+        setInterval(fetchWeight, 2000);
+
+        // Initial fetch
+        document.addEventListener('DOMContentLoaded', fetchWeight);
+    </script>
+</head>
+<body>
+    <h1>Current Digi700 Weight</h1>
+    <p>Weight: <span id="weight-display">Loading...</span></p>
+</body>
+</html>
